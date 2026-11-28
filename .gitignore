@@ -1,0 +1,45 @@
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+.tools/
+windows/**/bin/
+windows/**/obj/
+*.user
+pairing*.json
+.env*
+
+# 本地构建、安装器缓存和发行产物通过 GitHub Releases 分发。
+**/bin/
+**/obj/
+**/__pycache__/
+*.pyc
+*.pdb
+*.exe
+*.exe.sha256
+*.dll
+*.bin
+*.zip
+*.tar.gz
+*.log
+releases/
+windows/dist/
+windows/Installer/payload/
+.DS_Store
+
+# 开发期间的私人联调记录不进入公开仓库或公开发行包。
+docs/hardware/
+docs/superpowers/
+docs/progress.md
+docs/validation.md
+docs/design.md
+windows/VALIDATION.md
+
+# 设备身份、凭据和环境配置只保存在本地。
+*.pem
+*.key
+*.pfx
+*.p12
+nvs*.csv
+nvs*.json
+usbbridge-diagnostics*.json

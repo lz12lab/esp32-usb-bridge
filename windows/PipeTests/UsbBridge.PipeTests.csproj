@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><OutputType>Exe</OutputType><EnableWindowsTargeting>true</EnableWindowsTargeting></PropertyGroup>
+ <ItemGroup><Compile Include="../App/ServiceErrors.cs" Link="ServiceErrors.cs" /><Compile Include="../App/ControlPipe.cs" Link="ControlPipe.cs" /></ItemGroup>
+</Project>

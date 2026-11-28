@@ -1,0 +1,4 @@
+dependencies:
+  idf: ">=5.5"
+  espressif/asio: "^1.32.0"
+  javivilarroig/spdlog: "^1.14.1"

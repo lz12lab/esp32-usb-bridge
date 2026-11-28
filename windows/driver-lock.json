@@ -1,0 +1,12 @@
+{
+  "project": "vadimgrn/usbip-win2",
+  "version": "0.9.8.1",
+  "tag": "v.0.9.8.1",
+  "sourceCommit": "55e1fa7f0c2157017b02dc1f3236e98169a535e4",
+  "file": "USBip-0.9.8.1-x64.exe",
+  "url": "https://github.com/vadimgrn/usbip-win2/releases/download/v.0.9.8.1/USBip-0.9.8.1-x64.exe",
+  "sha256": "38cad6d4432b52d5bb9409d9ad03b72fdffc4ada4cd3a48fbeca1a2752a8518a",
+  "hashSource": "GitHub release asset digest queried 2026-11-27 and independently verified against downloaded installer",
+  "license": "BSD-2-Clause",
+  "signatureValidation": "Must be checked on Windows; not verified on build host"
+}

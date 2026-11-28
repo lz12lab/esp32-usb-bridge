@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lz12 USB Bridge 配置</title>
+<style>body{font:16px system-ui;max-width:640px;margin:24px auto;padding:20px;background:#f3f5f8;color:#192330}label{display:block;margin:16px 0}input,select{display:block;box-sizing:border-box;width:100%;padding:12px;margin-top:6px;font:inherit}button{padding:12px;margin:8px 8px 8px 0;cursor:pointer}button:disabled{cursor:wait}section{background:white;border-radius:12px;padding:20px;margin:20px 0}#result,#scanStatus{white-space:pre-wrap}#deviceId{font:17px monospace}small{color:#526170}</style>
+<h1>Lz12 USB Bridge</h1><p>选择 Wi-Fi 完成联网，再用 Windows 搜索设备，短按 BOOT 确认连接。</p>
+<section><h2>1. 连接网络</h2><button id="scan" type="button">重新搜索 Wi-Fi</button><p id="scanStatus" role="status">正在搜索附近的 2.4 GHz Wi-Fi…</p>
+<label>附近的 Wi-Fi<select id="networks"><option value="">请选择 Wi-Fi，或在下面手动输入</option></select></label>
+<form id="settings"><label>Wi-Fi 名称（隐藏网络可手动输入）<input id="ssid" maxlength="32" required autocomplete="off"></label>
+<label>Wi-Fi 密码（开放网络留空）<input id="wifiPassword" type="password" maxlength="64" autocomplete="off"></label>
+<label>Tailscale Auth Key（仅局域网使用可留空）<input id="tailscaleKey" type="password" maxlength="255" autocomplete="off" placeholder="tskey-auth-…"></label>
+<button type="submit">保存网络配置</button></form></section>
+<section><h2>2. Windows 连接</h2><p>重启联网后，打开 Windows 客户端搜索局域网设备，选择下面的设备标识并点击连接；出现提示后，在 60 秒内短按本机 BOOT 确认。</p>
+<label>本机设备标识<input id="deviceId" readonly aria-label="本机设备标识" value="正在读取…"></label><p id="deviceName"></p>
+<p><small>设备标识用于区分不同设备，无需记住密码或导入文件。确认时短按并松开（约 0.1–1 秒）；长按 5 秒仍用于重新配网。已配对电脑会自动重连。</small></p>
+<button id="forgetClients" type="button">清除已配对电脑</button></section>
+<button id="restart" type="button">重启并连接</button><p id="result" role="status"></p>
+<script>
+const el=id=>document.getElementById(id);
+async function request(path,options={}){const response=await fetch(path,{...options,headers:{'X-USB-Bridge':'setup','Content-Type':'application/json'}});if(!response.ok)throw new Error(await response.text());return response;}
+async function scan(){el('scan').disabled=true;el('scanStatus').textContent='正在搜索附近的 2.4 GHz Wi-Fi…';try{const data=await(await request('/scan')).json();const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='请选择 Wi-Fi，或手动输入';el('networks').replaceChildren(placeholder);for(const network of data.networks){const option=document.createElement('option');option.value=network.ssid;option.textContent=network.ssid+'  ·  '+network.rssi+' dBm'+(network.secure?'  ·  加密':'  ·  开放');el('networks').appendChild(option);}el('scanStatus').textContent=data.networks.length?'已找到 '+data.networks.length+' 个网络':'未发现网络，可重新搜索或手动输入隐藏网络名称。';}catch(e){el('scanStatus').textContent=e.message;}finally{el('scan').disabled=false;}}
+async function loadDevice(){try{const device=await(await request('/device')).json();el('deviceId').value=device.id;el('deviceName').textContent='路由器名称：'+device.name;}catch(e){el('deviceId').value='';el('result').textContent='读取设备标识失败，请刷新页面重试。';}}
+el('scan').onclick=scan;
+el('networks').onchange=()=>{if(el('networks').value)el('ssid').value=el('networks').value;};
+el('settings').onsubmit=async event=>{event.preventDefault();try{el('result').textContent=await(await request('/configure',{method:'POST',body:JSON.stringify({ssid:el('ssid').value,wifiPassword:el('wifiPassword').value,tailscaleKey:el('tailscaleKey').value})})).text();}catch(e){el('result').textContent=e.message;}};
+el('forgetClients').onclick=async()=>{if(!confirm('清除后，原来的电脑需要短按 BOOT 重新配对。确定清除？'))return;try{el('result').textContent=await(await request('/forget-clients',{method:'POST'})).text();}catch(e){el('result').textContent=e.message;}};
+el('restart').onclick=async()=>{try{el('result').textContent=await(await request('/restart',{method:'POST'})).text();}catch(e){el('result').textContent=e.message;}};
+loadDevice();scan();
+</script></html>

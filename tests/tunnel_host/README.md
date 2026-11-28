@@ -1,0 +1,9 @@
+# Tunnel host boundary tests
+
+Run `./usb-bridge/tests/tunnel_host/run.sh` from the repository root. Requires a C11 compiler, pthreads, Python 3, and OpenSSL development headers/libraries. On macOS the default OpenSSL location is `/opt/homebrew/opt/openssl@3`; override with `OPENSSL_ROOT`. Ports 3240 and 3241 must be available. Sandboxed environments must permit local TCP listeners. The idle test deliberately waits 31 seconds.
+
+The target compiles the exact `firmware/main/bridge_tunnel.c` and `tunnel_auth.c` files, without copies or source rewriting. Test headers and `host_shim.c` substitute only ESP TLS (OpenSSL), FreeRTOS tasks/semaphores (pthreads), monotonic timer, logging, platform configuration, and POSIX-compatible lwIP socket declarations. The backend uses real TCP sockets and clients use Python SSL. TLS send queues are reduced to exercise backpressure; the full duplex test asserts that OpenSSL actually returns WANT_WRITE before checking cleanup. Certificates and binaries live in a temporary directory removed at exit.
+
+Assertions cover fragmented authentication with no premature backend connection, invalid token/version rejection, arbitrary binary full duplex transfer with delayed reads in both directions, a binary TCP echo backend and backend-initiated close, two concurrent sessions, remote-close backend cleanup and repeated slot reuse, and idle survival beyond the 30-second pending-write deadline. Each case launches a fresh server process. The backend checks exact bytes, including NULs and non-text bytes; no USB hardware or USB/IP parser is simulated.
+
+These are **host boundary tests**, not ESP-IDF/mbedTLS, lwIP, FreeRTOS scheduling, firmware, physical USB, Windows driver, or USB/IP interoperability validation. The production listener binds all interfaces; run on a trusted development host (the test token is public and the certificate is temporary). The harness owns those two ports only for the duration of each test.
