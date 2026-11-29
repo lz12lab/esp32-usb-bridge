@@ -17,6 +17,8 @@ powershell -ExecutionPolicy Bypass -File scripts/build.ps1
 
 ## 安装（单个 EXE）
 
+[下载 Windows 0.4.3 客户端安装包](https://github.com/lz12lab/esp32-usb-bridge/releases/download/v0.4.3-fw0.3.6-alpha/Lz12-USB-Bridge-0.4.3-Setup-x64.exe) · [下载 ESP32 Windows 一键烧录包](https://github.com/lz12lab/esp32-usb-bridge/releases/download/v0.4.3-fw0.3.6-alpha/Lz12-USB-Bridge-Firmware-0.3.6-Windows-x64.zip)
+
 1. 双击 **Lz12-USB-Bridge-0.4.3-Setup-x64.exe**，允许 Windows 管理员授权，点击“安装”。
 2. 安装器内置客户端、固定版本 USBip 驱动和驱动所需运行库；不需要解压、下载依赖或手动运行 PowerShell。
 3. 若提示重启，先重启 Windows。桌面/开始菜单均有“Lz12 USB Bridge”入口，后台服务和托盘在以后自动启动。

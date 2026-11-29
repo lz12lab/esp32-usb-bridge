@@ -1,0 +1,18 @@
+{
+  "firmware": {
+    "version": "0.3.6",
+    "url": "https://github.com/lz12lab/esp32-usb-bridge/releases/download/v0.4.3-fw0.3.6-alpha/esp32-usb-bridge-fw0.3.6-alpha.zip",
+    "sha256": "129d277e574db933bde794fe0255bd8bf464a75a66bc89fd4143a7910e240fb4"
+  },
+  "esptool": {
+    "version": "5.1.0",
+    "url": "https://github.com/espressif/esptool/releases/download/v5.1.0/esptool-v5.1.0-windows-amd64.zip",
+    "sha256": "f68a8f7728adfc59cd60f9424928199e76eac66372c7bdc23898aa32753a437a",
+    "license": "GPL-2.0-or-later"
+  },
+  "esptool_source": {
+    "version": "5.1.0",
+    "url": "https://api.github.com/repos/espressif/esptool/tarball/v5.1.0",
+    "sha256": "56048e715c2781fbfe197818421d3a43269844ba716167bb10649b7d6ec04ea8"
+  }
+}

@@ -24,3 +24,7 @@ Further local modifications:
 - WireGuard/lwIP mutable state serialized under lwIP core lock; queued input drained before teardown frees its backing interface/device.
 
 Source ZIP includes all vendored LGPL source and local modifications, original application source, exact dependency lock, and build instructions. Users may rebuild/relink this firmware with modified library versions; no technical restriction on flashing such builds is introduced. ESP-IDF source used is v5.5.2, commit 30aaf64524299d3bde422ca9a2848090d1bc5d0f at https://github.com/espressif/esp-idf . SDK and component license notices accompany the binary bundle.
+
+## Windows offline flasher
+
+The optional Windows flashing ZIP includes the unmodified Espressif esptool 5.1.0 executable from [the official release](https://github.com/espressif/esptool/releases/tag/v5.1.0), under GPL-2.0-or-later. Its LICENSE and README are included beside the executable, with the matching upstream source archive (including build scripts) under `sources/`. The input URLs and SHA256 values are pinned in `tools/windows-flasher/dependencies.json`. Other esptool executables are not bundled. The original launcher scripts remain MIT-licensed; firmware license notices accompany the ZIP under `licenses/firmware/`.

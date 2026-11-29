@@ -9,6 +9,15 @@
 
 [下载安装包与固件](https://github.com/lz12lab/esp32-usb-bridge/releases) · [配网与按键配对](docs/provisioning.md) · [测试范围](docs/TESTING.md) · [更新记录](docs/CHANGELOG.md)
 
+## Windows 直接下载
+
+| 下载 | 用途 |
+| --- | --- |
+| **[Windows 一键固件烧录包（ZIP）](https://github.com/lz12lab/esp32-usb-bridge/releases/download/v0.4.3-fw0.3.6-alpha/Lz12-USB-Bridge-Firmware-0.3.6-Windows-x64.zip)** | 给 ESP32-S3 N16R8 烧录固件；完整解压后双击 **`Flash.cmd`**，选择串口即可，无需安装 Python |
+| **[Windows 客户端安装包（EXE）](https://github.com/lz12lab/esp32-usb-bridge/releases/download/v0.4.3-fw0.3.6-alpha/Lz12-USB-Bridge-0.4.3-Setup-x64.exe)** | 在 Windows 10/11 x64 安装托盘客户端、后台服务和 USB/IP 驱动 |
+
+[烧录包 SHA256](https://github.com/lz12lab/esp32-usb-bridge/releases/download/v0.4.3-fw0.3.6-alpha/Lz12-USB-Bridge-Firmware-0.3.6-Windows-x64.zip.sha256) · [安装包及原有资产 SHA256](https://github.com/lz12lab/esp32-usb-bridge/releases/download/v0.4.3-fw0.3.6-alpha/SHA256SUMS.txt) · [烧录详细说明](tools/windows-flasher/README.md)
+
 ## 能做什么
 
 - **USB 请求转发**：ESP32 负责 USB 主机枚举、传输调度和网络收发，Windows 运行原厂驱动；不在 ESP32 上挂载 U 盘文件系统或处理 U 盾业务。
@@ -32,7 +41,7 @@
 
 ## 快速开始
 
-1. 从 [Releases](https://github.com/lz12lab/esp32-usb-bridge/releases) 下载 Windows 安装器和固件 ZIP，核对随包 SHA256 校验值。
+1. 下载上面的 **Windows 一键固件烧录包** 和 **Windows 客户端安装包**，核对对应 SHA256 校验值。
 2. 按下节烧录固件，将外设接到已核对供电的原生 USB/OTG 口。
 3. 首次上电连接热点 **`Lz12-USB-BRG`**，密码 **`lz123456`**，打开 **http://192.168.4.1**。
 4. 扫描并选择 Wi-Fi，输入密码。需要跨网访问时填写 Tailscale Auth Key；留空仅使用局域网。保存并重启。
@@ -44,6 +53,19 @@
 
 ## 烧录固件
 
+### Windows：解压后双击
+
+1. 将 **`Lz12-USB-Bridge-Firmware-0.3.6-Windows-x64.zip`** 完整解压到新文件夹。
+2. 使用数据线连接板卡的 **USB-to-UART / 串口** 插座，双击 **`Flash.cmd`**。
+3. 根据列表选择串口编号或输入 `COM3` 这样的端口名称，随后自动检查并烧录。
+
+工具已随包提供，无需安装 Python 或联网下载。脚本检查包内 SHA256、ESP32-S3 型号和 16 MB Flash；PSRAM 规格仍需自行确认。找不到串口时，检查数据线和板载 USB-UART 驱动；无法进入下载模式时，按住 BOOT、短按 RST，再松开 BOOT 后重试。完整步骤及失败处理见 [烧录包说明](tools/windows-flasher/README.md)。
+
+此入口已通过主机脚本及打包测试，**尚未完成实际 Windows 烧录验收**。固件仍是上述 0.3.6 诊断版。
+
+### macOS / Linux 或手动命令
+
+原来的 `esp32-usb-bridge-fw0.3.6-alpha.zip` 仍提供手动烧录脚本。
 准备 Python 3 与 esptool：
 
 ```powershell
